@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的网站</title>
+</head>
+<body>
+    <h1>Hello Cloudflare Pages!</h1>
+    <p>后台接口响应：<span id="api-response"></span></p>
+    <script>
+        // 调用后台 API
+        fetch('/api/hello')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('api-response').textContent = JSON.stringify(data);
+            });
+    </script>
+</body>
+</html>
